@@ -1,0 +1,35 @@
+@model ComercioWeb.Web.ViewModels.Cuenta.RecuperarContraseñaViewModel
+@{
+    ViewData["Title"] = "Restablecer password";
+}
+
+<h1>Restablecer password</h1>
+
+@if (ViewData["Mensaje"] is string mensaje)
+{
+    <div class="alert alert-info">@mensaje</div>
+}
+
+<form asp-action="RestablecerContraseña" method="post">
+    <input asp-for="Email" type="hidden" />
+    <input asp-for="Token" type="hidden" />
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="NuevoPassword" class="form-label"></label>
+        <input asp-for="NuevoPassword" class="form-control" autocomplete="new-password" />
+        <span asp-validation-for="NuevoPassword" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="VerificarNuevoPassword" class="form-label"></label>
+        <input asp-for="VerificarNuevoPassword" class="form-control" autocomplete="new-password" />
+        <span asp-validation-for="VerificarNuevoPassword" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Restablecer password</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

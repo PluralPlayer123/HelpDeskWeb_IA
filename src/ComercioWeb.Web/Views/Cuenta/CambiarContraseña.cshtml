@@ -1,0 +1,33 @@
+@model ComercioWeb.Web.ViewModels.Cuenta.CambiarContraseñaViewModel
+@{
+    ViewData["Title"] = "Cambiar password";
+}
+
+<h1>Cambiar password</h1>
+<form asp-action="CambiarContraseña" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="PasswordActual" class="form-label"></label>
+        <input asp-for="PasswordActual" class="form-control" autocomplete="current-password" />
+        <span asp-validation-for="PasswordActual" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="NuevoPassword" class="form-label"></label>
+        <input asp-for="NuevoPassword" class="form-control" autocomplete="new-password" />
+        <span asp-validation-for="NuevoPassword" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="VerificarNuevoPassword" class="form-label"></label>
+        <input asp-for="VerificarNuevoPassword" class="form-control" autocomplete="new-password" />
+        <span asp-validation-for="VerificarNuevoPassword" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Cambiar password</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

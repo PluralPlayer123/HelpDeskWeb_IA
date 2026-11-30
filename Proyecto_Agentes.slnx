@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="src/ComercioWeb.Web/ComercioWeb.Web.csproj" />
+  <Project Path="src/ComercioWeb.Negocio/ComercioWeb.Negocio.csproj" />
+  <Project Path="src/ComercioWeb.Datos/ComercioWeb.Datos.csproj" />
+  <Project Path="src/ComercioWeb.Entidades/ComercioWeb.Entidades.csproj" />
+  <Project Path="tests/ComercioWeb.Negocio.Tests/ComercioWeb.Negocio.Tests.csproj" />
+  <Project Path="tests/ComercioWeb.Web.Tests/ComercioWeb.Web.Tests.csproj" />
+</Solution>
