@@ -1,0 +1,98 @@
+@model ComercioWeb.Web.ViewModels.Permisos.PermisosViewModel
+
+@{
+    ViewData["Title"] = "Permisos";
+}
+
+<h1>Permisos</h1>
+
+@if (!string.IsNullOrWhiteSpace(Model.Error))
+{
+    <div class="alert alert-danger" role="alert">@Model.Error</div>
+}
+
+<section class="mb-4" aria-labelledby="catalogo-permisos">
+    <h2 id="catalogo-permisos">Catálogo de permisos</h2>
+    @if (Model.Permisos.Count == 0)
+    {
+        <p>No hay permisos disponibles.</p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr><th>Módulo</th><th>Permiso</th><th>Descripción</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var permiso in Model.Permisos)
+                    {
+                        <tr><td>@permiso.Modulo</td><td>@permiso.Nombre</td><td>@permiso.Descripcion</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>
+
+<section class="mb-4" aria-labelledby="permisos-por-rol">
+    <h2 id="permisos-por-rol">Permisos por rol</h2>
+    @foreach (var rol in Model.Roles)
+    {
+        <h3>@rol.Nombre</h3>
+        @if (rol.Permisos.Count == 0)
+        {
+            <p>Este rol no tiene permisos asignados.</p>
+        }
+        else
+        {
+            <ul>
+                @foreach (var permiso in rol.Permisos)
+                {
+                    <li>@permiso.Nombre — @permiso.Descripcion</li>
+                }
+            </ul>
+        }
+    }
+</section>
+
+@if (Model.Usuario is not null)
+{
+    <section aria-labelledby="permisos-usuario">
+        <h2 id="permisos-usuario">Permisos de @Model.Usuario.NombreUsuario</h2>
+        <p>@Model.Usuario.Correo</p>
+        @if (Model.Usuario.Permisos.Count == 0)
+        {
+            <p>Este usuario no tiene permisos asignados.</p>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        <tr><th>Permiso</th><th>Descripción</th><th>Origen</th></tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var permiso in Model.Usuario.Permisos)
+                        {
+                            <tr>
+                                <td>@permiso.Nombre</td>
+                                <td>@permiso.Descripcion</td>
+                                <td>
+                                    @if (permiso.EsDirecto)
+                                    {
+                                        <span>Directo</span>
+                                    }
+                                    @if (permiso.Roles.Count > 0)
+                                    {
+                                        <span>Roles: @string.Join(", ", permiso.Roles)</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </section>
+}

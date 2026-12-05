@@ -20,7 +20,10 @@ public sealed class PrioridadConfiguration : IEntityTypeConfiguration<Prioridad>
                 urlId => urlId.ToString(),
                 valor => System.Ulid.Parse(valor));
         builder.HasIndex(prioridad => prioridad.UrlId).IsUnique();
-        builder.Property(prioridad => prioridad.Nombre).HasMaxLength(150).IsRequired();
+        builder.Property(prioridad => prioridad.Nombre)
+            .HasMaxLength(150)
+            .UseCollation("Latin1_General_100_CI_AS")
+            .IsRequired();
         builder.Property(prioridad => prioridad.Descripción).HasMaxLength(4000);
         builder.Property(prioridad => prioridad.EstaActiva).IsRequired();
         builder.Property(prioridad => prioridad.EstaEliminado).IsRequired();

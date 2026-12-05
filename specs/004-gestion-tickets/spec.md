@@ -1,6 +1,6 @@
 # Spec 004: Gestión de tickets
 
-- Estado: planificado
+- Estado: terminada
 - Depende de: 002-autenticacion-autorizacion, 003-catalogos-administracion
 
 ## 1. Objetivo
@@ -44,7 +44,7 @@ Permitir a los usuarios autenticados crear y consultar sus tickets mediante inte
 - **RF-3** El encabezado autenticado debe mostrar el menú `Tickets` con `Consultar Tickets` y `Crear Tickets`.
 - **RF-4** El formulario debe exigir un título de hasta 150 caracteres.
 - **RF-5** El formulario debe permitir una descripción opcional de hasta 4000 caracteres.
-- **RF-6** El formulario debe exigir una categoría activa.
+- **RF-6** El formulario debe permitir seleccionar una categoría activa opcionalmente.
 - **RF-7** El formulario debe permitir seleccionar una prioridad activa y usar `Media` si no se selecciona otra.
 - **RF-8** El creador debe ser el usuario autenticado.
 - **RF-9** El destinatario debe ser opcional y limitarse a usuarios con rol `Administrador` o `Agente`.
@@ -68,7 +68,7 @@ Permitir a los usuarios autenticados crear y consultar sus tickets mediante inte
 ## 7. Criterios de aceptación
 - **CA-1** Un visitante puede ver Home, acceder a Login y acceder a Crear cuenta.
 - **CA-2** Un usuario autenticado ve el menú Tickets y puede abrir sus dos opciones.
-- **CA-3** Un usuario puede crear un ticket válido con los campos definidos.
+- **CA-3** Un usuario puede crear un ticket válido con los campos definidos, incluyendo categoría opcional.
 - **CA-4** La identidad del creador no puede alterarse desde el formulario.
 - **CA-5** El destinatario puede quedar vacío o ser un administrador/agente.
 - **CA-6** Solicitantes y agentes no visualizan tickets ajenos ni acciones de edición/borrado.

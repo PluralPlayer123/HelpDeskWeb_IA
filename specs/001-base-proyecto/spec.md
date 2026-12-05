@@ -34,7 +34,7 @@ Establecer la base técnica de la aplicación de tickets para una sola organizac
 - **RF-3** Toda entidad de negocio auditable debe tener `Id` interno, `UrlId` ULID y los campos definidos por `EntidadAuditable`.
 - **RF-4** El sistema debe permitir representar un `Ticket` con título, descripción, estado, prioridad, categoría, solicitante y agente asignado opcional.
 - **RF-5** El título de un ticket debe ser obligatorio y tener entre 1 y 150 caracteres; la descripción debe ser opcional y admitir hasta 4000 caracteres.
-- **RF-6** La categoría de un ticket debe ser obligatoria y la prioridad debe ser opcional en la entrada, tomando `Media` como valor inicial.
+- **RF-6** La categoría de un ticket puede ser opcional en la entrada y la prioridad puede ser opcional, tomando `Media` como valor inicial.
 - **RF-7** Todo ticket nuevo debe iniciar automáticamente en estado `Abierto`; el estado no debe ser proporcionado por quien lo crea.
 - **RF-8** El solicitante de un ticket debe ser un `Usuario` obligatorio; el agente asignado debe poder quedar vacío y asignarse posteriormente.
 - **RF-9** El sistema debe representar los estados `Abierto`, `En progreso`, `Resuelto` y `Cerrado` mediante un enum fijo.
@@ -66,8 +66,8 @@ Establecer la base técnica de la aplicación de tickets para una sola organizac
 | `Ticket` | `Título` | `string` | Obligatorio, entre 1 y 150 caracteres. |
 | `Ticket` | `Descripción` | `string?` | Opcional, máximo 4000 caracteres. |
 | `Ticket` | `Estado` | `EstadoTicket` | Obligatorio; valor inicial `Abierto`. |
-| `Ticket` | `PrioridadId` | `int` | Valor inicial `Media`. |
-| `Ticket` | `CategoríaId` | `int` | Obligatorio. |
+| `Ticket` | `PrioridadId` | `int?` | Valor inicial `Media`; puede quedar nulo si se elimina la prioridad. |
+| `Ticket` | `CategoríaId` | `int?` | Opcional; puede quedar nulo si se elimina la categoría. |
 | `Ticket` | `SolicitanteId` | `int` | Obligatorio; referencia a `Usuario`. |
 | `Ticket` | `AgenteAsignadoId` | `int?` | Opcional; referencia a `Usuario`. |
 | `Categoría` | `Nombre`, `Descripción` | `string` | Nombre obligatorio y único entre registros activos. |

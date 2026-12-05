@@ -1,0 +1,19 @@
+@model ComercioWeb.Web.ViewModels.Tickets.TicketDetailsViewModel
+@{
+    ViewData["Title"] = "Eliminar Ticket";
+}
+
+<h1>Eliminar Ticket</h1>
+<div class="alert alert-warning" role="alert">
+    ¿Confirma que desea eliminar el ticket <strong>@Model.Titulo</strong>?
+</div>
+<dl class="row">
+    <dt class="col-sm-3">Creador</dt>
+    <dd class="col-sm-9">@Model.NombreSolicitante</dd>
+    <dt class="col-sm-3">Fecha de creación</dt>
+    <dd class="col-sm-9">@Model.FechaCreacion.ToString("g")</dd>
+</dl>
+<form asp-action="DeleteConfirmed" asp-route-urlId="@Model.UrlId" method="post">
+    <button type="submit" class="btn btn-danger">Eliminar</button>
+    <a asp-action="Details" asp-route-urlId="@Model.UrlId" class="btn btn-outline-secondary">Cancelar</a>
+</form>

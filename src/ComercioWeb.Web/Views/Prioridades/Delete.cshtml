@@ -1,0 +1,21 @@
+@model ComercioWeb.Web.ViewModels.Prioridades.PrioridadViewModel
+@{
+    ViewData["Title"] = "Eliminar prioridad";
+}
+
+<h1>Eliminar prioridad</h1>
+@if (Model.EstaProtegida)
+{
+    <div class="alert alert-warning" role="alert">La prioridad Media está protegida y no se puede eliminar.</div>
+    <a asp-action="Index" class="btn btn-outline-secondary">Volver</a>
+}
+else
+{
+    <div class="alert alert-warning" role="alert">
+        ¿Confirma que desea eliminar definitivamente la prioridad <strong>@Model.Nombre</strong>? Los tickets relacionados se conservarán sin prioridad.
+    </div>
+    <form asp-action="Delete" asp-route-urlId="@Model.UrlId" method="post">
+        <button type="submit" class="btn btn-danger">Eliminar definitivamente</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+    </form>
+}

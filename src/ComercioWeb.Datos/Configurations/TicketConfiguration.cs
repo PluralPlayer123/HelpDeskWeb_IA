@@ -30,13 +30,13 @@ public sealed class TicketConfiguration : IEntityTypeConfiguration<Ticket>
         builder.HasOne<Categoría>()
             .WithMany()
             .HasForeignKey(ticket => ticket.CategoriaId)
-            .OnDelete(DeleteBehavior.Restrict)
-            .IsRequired();
+            .OnDelete(DeleteBehavior.SetNull)
+            .IsRequired(false);
         builder.HasOne<Prioridad>()
             .WithMany()
             .HasForeignKey(ticket => ticket.PrioridadId)
-            .OnDelete(DeleteBehavior.Restrict)
-            .IsRequired();
+            .OnDelete(DeleteBehavior.SetNull)
+            .IsRequired(false);
         builder.HasOne<Usuario>()
             .WithMany()
             .HasForeignKey(ticket => ticket.SolicitanteId)

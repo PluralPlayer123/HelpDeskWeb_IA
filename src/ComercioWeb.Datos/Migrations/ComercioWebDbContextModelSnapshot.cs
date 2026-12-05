@@ -58,7 +58,8 @@ namespace ComercioWeb.Datos.Migrations
                     b.Property<string>("Nombre")
                         .IsRequired()
                         .HasMaxLength(150)
-                        .HasColumnType("nvarchar(150)");
+                        .HasColumnType("nvarchar(150)")
+                        .UseCollation("Latin1_General_100_CI_AS");
 
                     b.Property<int>("Orden")
                         .HasColumnType("int");
@@ -79,6 +80,61 @@ namespace ComercioWeb.Datos.Migrations
                         .IsUnique();
 
                     b.ToTable("Categorías", (string)null);
+                });
+
+            modelBuilder.Entity("ComercioWeb.Entidades.Comentario", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Contenido")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<int?>("CreadoPorId")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("EstaEliminado")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime>("FechaCreacion")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("FechaEliminacion")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("FechaModificacion")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int?>("ModificadoPorId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("TicketId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("UrlId")
+                        .IsRequired()
+                        .HasMaxLength(26)
+                        .HasColumnType("char(26)")
+                        .IsFixedLength();
+
+                    b.Property<int>("UsuarioId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TicketId");
+
+                    b.HasIndex("UrlId")
+                        .IsUnique();
+
+                    b.HasIndex("UsuarioId");
+
+                    b.ToTable("Comentarios", (string)null);
                 });
 
             modelBuilder.Entity("ComercioWeb.Entidades.Permiso", b =>
@@ -148,7 +204,8 @@ namespace ComercioWeb.Datos.Migrations
                     b.Property<string>("Nombre")
                         .IsRequired()
                         .HasMaxLength(150)
-                        .HasColumnType("nvarchar(150)");
+                        .HasColumnType("nvarchar(150)")
+                        .UseCollation("Latin1_General_100_CI_AS");
 
                     b.Property<int>("Orden")
                         .HasColumnType("int");
@@ -300,7 +357,7 @@ namespace ComercioWeb.Datos.Migrations
                     b.Property<int?>("AgenteAsignadoId")
                         .HasColumnType("int");
 
-                    b.Property<int>("CategoriaId")
+                    b.Property<int?>("CategoriaId")
                         .HasColumnType("int");
 
                     b.Property<int?>("CreadoPorId")
@@ -328,7 +385,7 @@ namespace ComercioWeb.Datos.Migrations
                     b.Property<int?>("ModificadoPorId")
                         .HasColumnType("int");
 
-                    b.Property<int>("PrioridadId")
+                    b.Property<int?>("PrioridadId")
                         .HasColumnType("int");
 
                     b.Property<int>("SolicitanteId")
@@ -581,6 +638,21 @@ namespace ComercioWeb.Datos.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("ComercioWeb.Entidades.Comentario", b =>
+                {
+                    b.HasOne("ComercioWeb.Entidades.Ticket", null)
+                        .WithMany()
+                        .HasForeignKey("TicketId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("ComercioWeb.Entidades.Usuario", null)
+                        .WithMany()
+                        .HasForeignKey("UsuarioId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("ComercioWeb.Entidades.RolPermiso", b =>
                 {
                     b.HasOne("ComercioWeb.Entidades.Permiso", "Permiso")
@@ -610,14 +682,12 @@ namespace ComercioWeb.Datos.Migrations
                     b.HasOne("ComercioWeb.Entidades.Categoría", null)
                         .WithMany()
                         .HasForeignKey("CategoriaId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.SetNull);
 
                     b.HasOne("ComercioWeb.Entidades.Prioridad", null)
                         .WithMany()
                         .HasForeignKey("PrioridadId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.SetNull);
 
                     b.HasOne("ComercioWeb.Entidades.Usuario", null)
                         .WithMany()

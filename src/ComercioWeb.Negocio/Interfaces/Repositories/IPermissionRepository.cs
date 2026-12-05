@@ -1,14 +1,19 @@
+using ComercioWeb.Negocio.Interfaces.Services;
+
 namespace ComercioWeb.Negocio.Interfaces.Repositories;
 
 public interface IPermissionRepository
 {
+    Task<PermissionAdministrationData> GetAdministrationDataAsync(
+        System.Ulid? usuarioUrlId,
+        CancellationToken cancellationToken = default);
+
     Task<IReadOnlyCollection<string>> GetPermissionsAsync(
         int usuarioId,
         CancellationToken cancellationToken = default);
 
     Task<PermissionRepositorySeedResult> EnsureAuthorizationDataAsync(
         IReadOnlyCollection<PermissionSeedItem> permisos,
-        IReadOnlyCollection<string> roles,
         CancellationToken cancellationToken = default);
 }
 

@@ -1,0 +1,46 @@
+@model ComercioWeb.Web.ViewModels.Tickets.EditarTicketViewModel
+@{
+    ViewData["Title"] = "Editar Ticket";
+}
+
+<h1>Editar Ticket</h1>
+<form asp-action="Edit" asp-route-urlId="@Model.UrlId" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3">
+        <label asp-for="Titulo" class="form-label"></label>
+        <input asp-for="Titulo" class="form-control" />
+        <span asp-validation-for="Titulo" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Descripcion" class="form-label"></label>
+        <textarea asp-for="Descripcion" class="form-control" rows="4"></textarea>
+        <span asp-validation-for="Descripcion" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="CategoriaUrlId" class="form-label"></label>
+        <select asp-for="CategoriaUrlId" asp-items="Model.Categorias" class="form-select">
+            <option value="">Sin categoría</option>
+        </select>
+        <span asp-validation-for="CategoriaUrlId" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="PrioridadUrlId" class="form-label"></label>
+        <select asp-for="PrioridadUrlId" asp-items="Model.Prioridades" class="form-select">
+            <option value="">Media (predeterminada)</option>
+        </select>
+        <span asp-validation-for="PrioridadUrlId" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="AgenteAsignadoUrlId" class="form-label"></label>
+        <select asp-for="AgenteAsignadoUrlId" asp-items="Model.Destinatarios" class="form-select">
+            <option value="">Sin destinatario</option>
+        </select>
+        <span asp-validation-for="AgenteAsignadoUrlId" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Guardar cambios</button>
+    <a asp-action="Details" asp-route-urlId="@Model.UrlId" class="btn btn-outline-secondary">Cancelar</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,30 @@
+@model ComercioWeb.Web.ViewModels.Prioridades.PrioridadViewModel
+@{
+    ViewData["Title"] = "Crear prioridad";
+}
+
+<h1>Crear prioridad</h1>
+<form asp-action="Create" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3">
+        <label asp-for="Nombre" class="form-label"></label>
+        <input asp-for="Nombre" class="form-control" />
+        <span asp-validation-for="Nombre" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Descripción" class="form-label"></label>
+        <textarea asp-for="Descripción" class="form-control" rows="4"></textarea>
+        <span asp-validation-for="Descripción" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Orden" class="form-label"></label>
+        <input asp-for="Orden" class="form-control" />
+        <span asp-validation-for="Orden" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Crear</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

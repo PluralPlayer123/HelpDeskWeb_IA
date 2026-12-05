@@ -1,0 +1,17 @@
+@model ComercioWeb.Web.ViewModels.Categorías.CategoríaViewModel
+@{
+    ViewData["Title"] = "Editar categoría";
+}
+
+<h1>Editar categoría</h1>
+<form asp-action="Edit" asp-route-urlId="@Model.UrlId" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <input asp-for="UrlId" type="hidden" />
+    <partial name="_Formulario" model="Model" />
+    <button type="submit" class="btn btn-primary">Guardar cambios</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

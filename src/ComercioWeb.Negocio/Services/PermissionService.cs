@@ -7,6 +7,31 @@ namespace ComercioWeb.Negocio.Services;
 
 public sealed class PermissionService(IPermissionRepository permissionRepository) : IPermissionService
 {
+    public async Task<Result<PermissionAdministrationData>> GetAdministrationDataAsync(
+        System.Ulid? usuarioUrlId,
+        CancellationToken cancellationToken = default)
+    {
+        PermissionAdministrationData data = await permissionRepository.GetAdministrationDataAsync(
+            usuarioUrlId,
+            cancellationToken);
+        return Result<PermissionAdministrationData>.Exito(data);
+    }
+
+    public async Task<Result<IReadOnlyCollection<string>>> GetPermissionsAsync(
+        int usuarioId,
+        CancellationToken cancellationToken = default)
+    {
+        if (usuarioId <= 0)
+        {
+            return Result<IReadOnlyCollection<string>>.Exito([]);
+        }
+
+        IReadOnlyCollection<string> permisos = await permissionRepository.GetPermissionsAsync(
+            usuarioId,
+            cancellationToken);
+        return Result<IReadOnlyCollection<string>>.Exito(permisos);
+    }
+
     public async Task<Result<bool>> HasPermissionAsync(
         int usuarioId,
         string permiso,
@@ -30,7 +55,6 @@ public sealed class PermissionService(IPermissionRepository permissionRepository
             Permisos.Todos
                 .Select(permiso => new PermissionSeedItem(permiso.Nombre, permiso.Descripcion, permiso.Modulo))
                 .ToArray(),
-            ["Solicitante", "Agente", "Administrador"],
             cancellationToken);
 
         return Result<PermissionSeedResult>.Exito(

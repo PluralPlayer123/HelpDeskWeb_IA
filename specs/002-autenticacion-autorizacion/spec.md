@@ -1,6 +1,6 @@
 # Spec 002: Autenticación y autorización
 
-- Estado: en curso
+- Estado: terminada
 - Depende de: 001-base-proyecto
 
 ## 1. Objetivo
@@ -11,7 +11,7 @@ Permitir que solicitantes, agentes de soporte y administradores se autentiquen d
 - Registro público de solicitantes con correo electrónico, contraseña y confirmación.
 - Inicio de sesión con correo electrónico, cierre de sesión y opción `Recordarme`.
 - Cambio de contraseña y recuperación de contraseña con token visible únicamente en `Development`.
-- Creación inicial idempotente del administrador desde configuración segura, con cambio obligatorio de contraseña inicial.
+- Creación inicial idempotente del administrador mediante un comando backend explícito que solicita la contraseña con entrada oculta y confirmación; la contraseña se mantiene hasta que el administrador la cambie.
 - Creación administrativa de usuarios `Solicitante` y `Agente` con contraseña temporal y cambio obligatorio en el primer inicio.
 - Pantalla administrativa para crear usuarios `Solicitante` y `Agente`, sin incluir todavía la administración completa de usuarios, roles y permisos.
 - Roles `Solicitante`, `Agente` y `Administrador`, permisos base de cuenta y permisos directos por usuario sumados a los permisos heredados del rol.
@@ -42,7 +42,7 @@ Permitir que solicitantes, agentes de soporte y administradores se autentiquen d
 - **RF-7** El sistema debe emitir una cookie de autenticación de 12 horas y una cookie persistente de 30 días cuando se solicite `Recordarme`.
 - **RF-8** El sistema debe permitir cambiar la contraseña a usuarios autenticados y recuperar la contraseña mediante un token mostrado solo en `Development`.
 - **RF-9** Las cuentas creadas por un administrador deben iniciar con contraseña temporal y exigir cambio en el primer inicio de sesión.
-- **RF-10** El sistema debe crear idempotentemente el primer administrador desde configuración segura y exigirle cambiar la contraseña inicial.
+- **RF-10** El sistema debe crear idempotentemente el primer administrador mediante un comando backend explícito; su contraseña se solicita dos veces con entrada oculta, no se guarda en configuración ni argumentos, y se mantiene hasta que el administrador la cambie.
 - **RF-11** El sistema debe crear los roles `Solicitante`, `Agente` y `Administrador`.
 - **RF-12** El sistema debe definir como permisos base `Cuenta.Registrarse`, `Cuenta.IniciarSesion`, `Cuenta.CerrarSesion`, `Cuenta.CambiarContraseña` y `Cuenta.RecuperarContraseña`.
 - **RF-13** Los permisos base deben estar disponibles para los tres roles, excepto `Cuenta.Registrarse`, que solo se utiliza en el flujo público.
@@ -69,7 +69,7 @@ Permitir que solicitantes, agentes de soporte y administradores se autentiquen d
 |---------|-------|------|--------|
 | `Usuario` | `UserName` | `string` | Identificador técnico derivado del correo electrónico para Identity. |
 | `Usuario` | `Email` | `string` | Obligatorio, único sin distinguir mayúsculas/minúsculas. |
-| `Usuario` | `DebeCambiarContraseña` | `bool` | `true` para cuentas con contraseña inicial o temporal. |
+| `Usuario` | `DebeCambiarContraseña` | `bool` | `true` para cuentas creadas por administradores con contraseña temporal; `false` para el administrador inicial. |
 | `Usuario` | Campos de auditoría | — | Los definidos en la spec 001; no hereda de `EntidadAuditable`. |
 | `Rol` | `Name` | `string` | Valores iniciales `Solicitante`, `Agente` y `Administrador`. |
 | `Permiso` | `Nombre` | `string` | Formato `Modulo.Accion`; único. |

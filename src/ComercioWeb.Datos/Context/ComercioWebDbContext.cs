@@ -11,6 +11,8 @@ public sealed class ComercioWebDbContext(DbContextOptions<ComercioWebDbContext> 
 {
     public DbSet<Ticket> Tickets => Set<Ticket>();
 
+    public DbSet<Comentario> Comentarios => Set<Comentario>();
+
     public DbSet<Categoría> Categorías => Set<Categoría>();
 
     public DbSet<Prioridad> Prioridades => Set<Prioridad>();

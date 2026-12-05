@@ -11,9 +11,12 @@ public static class DependencyInjection
         services.AddScoped<ICategoríaService, CategoríaService>();
         services.AddScoped<IPrioridadService, PrioridadService>();
         services.AddScoped<ITicketService, TicketService>();
+        services.AddScoped<IComentarioService, ComentarioService>();
+        services.AddScoped<ITicketOptionsService, TicketOptionsService>();
         services.AddScoped<IAccountService, AccountService>();
         services.AddScoped<IAuthenticationService, AuthenticationService>();
         services.AddScoped<IPermissionService, PermissionService>();
+        services.AddScoped<IUserAdministrationService, UserAdministrationService>();
         return services;
     }
 }

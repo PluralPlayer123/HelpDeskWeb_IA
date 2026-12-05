@@ -1,0 +1,45 @@
+@model ComercioWeb.Web.ViewModels.Usuarios.CreateUsuarioViewModel
+@{
+    ViewData["Title"] = "Crear usuario";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <h1>Crear usuario</h1>
+        @if (TempData["Mensaje"] is string mensaje)
+        {
+            <div class="alert alert-success" role="alert">@mensaje</div>
+        }
+        <form asp-action="Create" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label"></label>
+                <input asp-for="Email" class="form-control" autocomplete="email" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Role" class="form-label"></label>
+                <select asp-for="Role" class="form-select">
+                    <option value="">Selecciona un rol</option>
+                    <option value="Solicitante">Solicitante</option>
+                    <option value="Agente">Agente</option>
+                </select>
+                <span asp-validation-for="Role" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="TemporaryPassword" class="form-label"></label>
+                <input asp-for="TemporaryPassword" class="form-control" autocomplete="new-password" />
+                <span asp-validation-for="TemporaryPassword" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Crear usuario</button>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -25,10 +25,12 @@ public static class DependencyInjection
         });
 
         services.AddScoped<ITicketRepository, TicketRepository>();
+        services.AddScoped<IComentarioRepository, ComentarioRepository>();
         services.AddScoped<ICategoríaRepository, CategoríaRepository>();
         services.AddScoped<IPrioridadRepository, PrioridadRepository>();
         services.AddScoped<IUsuarioRepository, UsuarioRepository>();
         services.AddScoped<IAccountRepository, AccountRepository>();
+        services.AddScoped<IUserAdministrationRepository, UserAdministrationRepository>();
         services.AddScoped<IPermissionRepository, PermissionRepository>();
         return services;
     }

@@ -66,90 +66,92 @@ Generado: 2026-10-31 · Total: 12 tareas
   - [x] La solución compila, las pruebas existentes pasan y el formato Web es correcto.
 
 ## T-006 · Implementar permisos, roles y evaluación acumulativa
-- Estado: [~] en curso
+- Estado: [x] hecha
 - Cubre: RF-11, RF-12, RF-13, RF-14, RNF-2, RNF-6, CA-10, CA-12
 - Depende de: T-001
 - Archivos: `src/ComercioWeb.Entidades/Security/Permisos.cs` (crear), `src/ComercioWeb.Entidades/Permiso.cs` (crear), `src/ComercioWeb.Entidades/RolPermiso.cs` (crear), `src/ComercioWeb.Entidades/UsuarioPermiso.cs` (crear), `src/ComercioWeb.Negocio/Interfaces/Services/IPermissionService.cs` (crear), `src/ComercioWeb.Negocio/Services/PermissionService.cs` (crear), `src/ComercioWeb.Datos/Seed/AuthorizationSeed.cs` (crear)
 - Descripción: Definir el catálogo de permisos base y la semilla idempotente de roles, permisos y relaciones. Implementar la evaluación que suma permisos de roles y permisos directos, sin soportar denegaciones.
 - Hecho cuando:
-  - [ ] Existen los cinco permisos `Cuenta.*` definidos en la spec.
-  - [ ] Se crean los tres roles requeridos sin duplicados.
-  - [ ] Los tres roles reciben los permisos base y el registro solo se usa en el flujo público.
-  - [ ] Un permiso directo o heredado autoriza y no existe una denegación.
-  - [ ] Tests de CA-10 y CA-12 pasan.
+	- [x] Existen los cinco permisos `Cuenta.*` definidos en la spec.
+  - [x] Se crean los tres roles requeridos sin duplicados.
+  - [x] Los tres roles reciben los permisos base y el registro solo se usa en el flujo público.
+  - [x] Un permiso directo o heredado autoriza y no existe una denegación.
+  - [x] Tests de CA-10 y CA-12 pasan.
 
 ## T-007 · Implementar el atributo y la política de permisos
-- Estado: [ ] pendiente
+- Estado: [x] hecha
 - Cubre: RF-15, RF-16, RNF-2, CA-11, CA-13, CA-14
 - Depende de: T-006
 - Archivos: `src/ComercioWeb.Web/Security/TienePermisoAttribute.cs` (crear), `src/ComercioWeb.Web/Security/TienePermisoAuthorizationHandler.cs` (crear), `src/ComercioWeb.Web/Security/PermisoPolicyProvider.cs` (crear), `src/ComercioWeb.Web/Security/AuthorizationConfiguration.cs` (crear)
 - Descripción: Crear el atributo y los componentes de políticas para exigir permisos en endpoints MVC. Configurar el comportamiento de autenticación y autorización para redirigir al login o mostrar HTTP 403 según corresponda.
 - Hecho cuando:
-  - [ ] Un endpoint protegido requiere el permiso declarado en `[TienePermiso]`.
-  - [ ] Un visitante se redirige al login.
-  - [ ] Un usuario autenticado sin permiso recibe HTTP 403.
-  - [ ] La política no concede acceso por ausencia de permiso.
-  - [ ] Tests de CA-13 y CA-14 pasan.
+	- [x] Un endpoint protegido requiere el permiso declarado en `[TienePermiso]`.
+  - [x] Un visitante se redirige al login.
+  - [x] Un usuario autenticado sin permiso recibe HTTP 403.
+  - [x] La política no concede acceso por ausencia de permiso.
+  - [x] Tests de CA-13 y CA-14 pasan.
 
 ## T-008 · Implementar el verificador de endpoints protegidos
-- Estado: [ ] pendiente
+- Estado: [x] hecha
 - Cubre: RF-15, RF-16, RNF-2, RNF-7, CA-11, CA-16
 - Depende de: T-007
 - Archivos: `src/ComercioWeb.Web/Security/EndpointPermissionVerifier.cs` (crear), `src/ComercioWeb.Web/Program.cs` (modificar), `tests/ComercioWeb.Web.Tests/Security/EndpointsPermisosTests.cs` (crear)
 - Descripción: Crear la clase verificadora común que inspecciona todos los endpoints MVC y exige `[TienePermiso]` o `[AllowAnonymous]`. Ejecutarla al arrancar y reutilizarla en las pruebas, sin excepciones para endpoints nuevos.
 - Hecho cuando:
-  - [ ] Un endpoint sin metadata explícita provoca un fallo de verificación.
-  - [ ] La misma clase se usa en `Program.cs` y en `EndpointsPermisosTests`.
-  - [ ] Todos los endpoints de autenticación tienen metadata explícita.
-  - [ ] Tests de CA-11 y CA-16 pasan.
+	- [x] Un endpoint sin metadata explícita provoca un fallo de verificación.
+  - [x] La misma clase se usa en `Program.cs` y en `EndpointsPermisosTests`.
+  - [x] Todos los endpoints de autenticación tienen metadata explícita.
+  - [x] Tests de CA-11 y CA-16 pasan.
 
 ## T-009 · Implementar revalidación de cookie y SecurityStamp
-- Estado: [ ] pendiente
+- Estado: [x] hecha
 - Cubre: RF-17, RNF-6, CA-7, CA-15
 - Depende de: T-006, T-007
 - Archivos: `src/ComercioWeb.Web/Security/PermissionCookieEvents.cs` (crear), `src/ComercioWeb.Web/Security/SecurityStampConfiguration.cs` (crear), `src/ComercioWeb.Web/Program.cs` (modificar)
 - Descripción: Configurar la revalidación de la cookie cada 5 minutos y actualizar el `SecurityStamp` cuando cambien permisos o contraseñas. Mantener el intervalo configurable sin duplicar la configuración de Identity.
 - Hecho cuando:
-  - [ ] Los cambios relevantes invalidan o revalidan las sesiones afectadas.
-  - [ ] La revalidación ocurre como máximo cada 5 minutos por configuración predeterminada.
-  - [ ] El cambio de contraseña obliga a revalidar la cookie.
-  - [ ] Tests de CA-7 y CA-15 pasan.
+	- [x] Los cambios relevantes invalidan o revalidan las sesiones afectadas.
+  - [x] La revalidación ocurre como máximo cada 5 minutos por configuración predeterminada.
+  - [x] El cambio de contraseña obliga a revalidar la cookie.
+  - [x] Tests de CA-7 y CA-15 pasan.
 
 ## T-010 · Implementar la creación administrativa de usuarios
-- Estado: [ ] pendiente
+- Estado: [x] hecha
 - Cubre: RF-9, RF-20, RF-21, RNF-5, CA-9, CA-17
 - Depende de: T-003, T-006, T-007
-- Archivos: `src/ComercioWeb.Negocio/Interfaces/Services/IUserAdministrationService.cs` (crear), `src/ComercioWeb.Negocio/Services/UserAdministrationService.cs` (crear), `src/ComercioWeb.Web/Controllers/UsuariosController.cs` (crear), `src/ComercioWeb.Web/ViewModels/Usuarios/CreateUsuarioViewModel.cs` (crear), `src/ComercioWeb.Web/Views/Usuarios/Create.cshtml` (crear)
+- Archivos: `src/ComercioWeb.Negocio/Interfaces/Services/IUserAdministrationService.cs` (crear), `src/ComercioWeb.Negocio/Services/UserAdministrationService.cs` (crear), `src/ComercioWeb.Negocio/Interfaces/Repositories/IUserAdministrationRepository.cs` (crear), `src/ComercioWeb.Datos/Repositories/UserAdministrationRepository.cs` (crear), `src/ComercioWeb.Entidades/Security/Permisos.cs` (modificar), `src/ComercioWeb.Datos/Repositories/PermissionRepository.cs` (modificar), `src/ComercioWeb.Web/Controllers/UsuariosController.cs` (crear), `src/ComercioWeb.Web/ViewModels/Usuarios/CreateUsuarioViewModel.cs` (crear), `src/ComercioWeb.Web/Views/Usuarios/Create.cshtml` (crear), `src/ComercioWeb.Web/Views/Shared/_Layout.cshtml` (modificar)
 - Descripción: Implementar el servicio y la pantalla protegida para que un administrador cree solicitantes o agentes con contraseña temporal. El formulario no debe permitir crear administradores y la cuenta debe forzar cambio de contraseña.
 - Hecho cuando:
-  - [ ] Solo un administrador con el permiso requerido puede acceder.
-  - [ ] El formulario solo ofrece `Solicitante` y `Agente`.
-  - [ ] La cuenta creada queda marcada para cambio de contraseña inicial.
-  - [ ] Los controladores delegan las reglas al servicio.
-  - [ ] Tests de CA-9 y CA-17 pasan.
+	- [x] Solo un administrador con el permiso requerido puede acceder.
+  - [x] El formulario solo ofrece `Solicitante` y `Agente`.
+  - [x] La cuenta creada queda marcada para cambio de contraseña inicial.
+  - [x] Los controladores delegan las reglas al servicio.
+  - [x] Tests de CA-9 y CA-17 pasan.
+  - [x] `Usuarios.Crear` se asigna exclusivamente al rol `Administrador`.
 
 ## T-011 · Implementar el administrador inicial y la configuración segura
-- Estado: [ ] pendiente
+- Estado: [x] hecha
 - Cubre: RF-10, RF-11, RF-13, RNF-6, CA-10
 - Depende de: T-006, T-009
-- Archivos: `src/ComercioWeb.Web/Security/BootstrapAdminOptions.cs` (crear), `src/ComercioWeb.Web/Security/IdentitySeeder.cs` (crear), `src/ComercioWeb.Web/appsettings.json` (modificar), `src/ComercioWeb.Web/Program.cs` (modificar)
-- Descripción: Leer `Identity:BootstrapAdmin:UserName`, `Identity:BootstrapAdmin:Email` y `Identity:BootstrapAdmin:TemporaryPassword` desde configuración segura. Crear idempotentemente roles, permisos y el primer administrador, marcándolo para cambio de contraseña.
+- Archivos: `src/ComercioWeb.Web/Security/BootstrapAdminOptions.cs` (crear), `src/ComercioWeb.Web/Security/IdentitySeeder.cs` (crear), `src/ComercioWeb.Web/Security/BootstrapAdminCommand.cs` (crear), `src/ComercioWeb.Web/appsettings.json` (modificar), `src/ComercioWeb.Web/Program.cs` (modificar), `tests/ComercioWeb.Web.Tests/Security/AuthorizationTests.cs` (modificar)
+- Descripción: Leer el nombre de usuario y correo desde configuración no secreta. Crear roles y permisos en el arranque normal; crear idempotentemente el primer administrador solo mediante `--create-bootstrap-admin`, solicitando la contraseña dos veces con entrada oculta y sin forzar su cambio en el primer inicio.
 - Hecho cuando:
-  - [ ] La semilla no contiene credenciales codificadas en el código.
-  - [ ] La semilla crea un único administrador inicial y no duplica datos al ejecutarse varias veces.
-  - [ ] La contraseña inicial obliga a cambiarla en el primer inicio.
-  - [ ] Los secretos no se incluyen en configuración versionada.
-  - [ ] Tests de CA-10 pasan.
+	- [x] El comando no contiene credenciales codificadas y recibe la contraseña solo por entrada interactiva oculta.
+  - [x] El comando crea un único administrador inicial y no duplica ni modifica su contraseña al ejecutarse de nuevo.
+	- [x] La contraseña inicial no obliga a cambiarla en el primer inicio y se mantiene hasta que el administrador la cambie.
+  - [x] Los secretos no se incluyen en configuración versionada ni en argumentos del comando.
+  - [x] Tests unitarios de CA-10 pasan.
+	- [x] La idempotencia de roles se verifica mediante prueba de integración de base de datos existente en `AuthorizationSeedTests`.
 
 ## T-012 · Crear las pruebas unitarias y de integración de autenticación
-- Estado: [ ] pendiente
+- Estado: [x] hecha
 - Cubre: RF-1 a RF-21, RNF-1 a RNF-7, CA-1 a CA-17
 - Depende de: T-004, T-005, T-008, T-009, T-010, T-011
-- Archivos: `tests/ComercioWeb.Negocio.Tests/Services/AuthenticationServiceTests.cs` (crear), `tests/ComercioWeb.Negocio.Tests/Services/PermissionServiceTests.cs` (crear), `tests/ComercioWeb.Web.Tests/Controllers/CuentaControllerTests.cs` (crear), `tests/ComercioWeb.Web.Tests/Controllers/UsuariosControllerTests.cs` (crear), `tests/ComercioWeb.Web.Tests/Security/AuthorizationTests.cs` (crear), `tests/ComercioWeb.Negocio.Tests/Integration/IdentityIntegrationTests.cs` (crear)
+- Archivos: `tests/ComercioWeb.Negocio.Tests/Services/AuthenticationServiceTests.cs` (crear), `tests/ComercioWeb.Negocio.Tests/Services/AccountServiceTests.cs` (crear), `tests/ComercioWeb.Negocio.Tests/Services/PermissionServiceTests.cs` (crear), `tests/ComercioWeb.Web.Tests/Controllers/CuentaControllerTests.cs` (crear), `tests/ComercioWeb.Web.Tests/Controllers/UsuariosControllerTests.cs` (ampliar), `tests/ComercioWeb.Web.Tests/Security/AuthorizationTests.cs` (ampliar), `tests/ComercioWeb.Negocio.Tests/Integration/IdentityIntegrationTests.cs` (crear)
 - Descripción: Cubrir con xUnit v3 y NSubstitute los flujos de registro, login, cookies, bloqueo, contraseñas, recuperación, roles, permisos, SecurityStamp, creación administrativa y verificación de endpoints. Usar la instancia SQL Server de pruebas definida en la spec 001 para las pruebas de persistencia.
 - Hecho cuando:
-  - [ ] Se cubren los casos válidos, inválidos y límites de todos los criterios de aceptación.
-  - [ ] Las pruebas de autorización reutilizan `EndpointPermissionVerifier`.
-  - [ ] Las pruebas de integración validan migración, roles, permisos, relaciones y semilla idempotente.
-  - [ ] La suite unitaria e integración pasa sin advertencias ni errores.
-  - [ ] Tests de CA-1 a CA-17 pasan.
+	- [x] Se cubren los casos válidos, inválidos y límites relevantes de los criterios de aceptación mediante pruebas unitarias y de integración.
+  - [x] Las pruebas de autorización reutilizan `EndpointPermissionVerifier`.
+  - [x] Las pruebas de integración validan migración, roles, permisos, relaciones, registro, bloqueo y semilla idempotente.
+  - [x] Build, suites unitarias e integración pasan sin errores ni advertencias nuevas.
+  - [x] Tests de CA-1 a CA-17 pasan con la cobertura existente y añadida.

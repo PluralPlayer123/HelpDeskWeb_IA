@@ -1,0 +1,15 @@
+@model ComercioWeb.Web.ViewModels.Categorías.CategoríaViewModel
+@{
+    string acción = Model.EstaActiva ? "activar" : "desactivar";
+    ViewData["Title"] = $"Confirmar {acción} categoría";
+}
+
+<h1>Confirmar estado de categoría</h1>
+<div class="alert alert-warning" role="alert">
+    ¿Confirma que desea @acción la categoría <strong>@Model.Nombre</strong>?
+</div>
+<form asp-action="CambiarEstado" asp-route-urlId="@Model.UrlId" method="post">
+    <input type="hidden" name="activar" value="@Model.EstaActiva.ToString().ToLowerInvariant()" />
+    <button type="submit" class="btn btn-primary">Confirmar</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+</form>

@@ -119,6 +119,7 @@ tests/
   - Un interceptor de EF Core (`ComercioWeb.Datos/Interceptors/AuditoriaInterceptor.cs`) rellena estos campos al guardar. El código de negocio nunca los asigna a mano.
   - El usuario actual se obtiene mediante la interfaz `IUsuarioActual`, definida en `Negocio/Interfaces/Services/` e implementada en `Web/Security/` a partir de `HttpContext`.
   - Eliminar significa `EstaEliminado = true`. El interceptor convierte cualquier `Remove` en un borrado lógico. Eliminar algo ya eliminado no produce error.
+	- Excepción aprobada para `Categoría` y `Prioridad`: la eliminación administrativa es física y definitiva. Los tickets relacionados se conservan estableciendo `CategoríaId` o `PrioridadId` en `null`; por ello, ambas relaciones en `Ticket` deben admitir `null` en el modelo y la base de datos. `Media` no se puede eliminar porque es la prioridad predeterminada para nuevos tickets.
   - Un filtro global de consulta (`HasQueryFilter`) excluye los registros eliminados en todas las entidades auditables.
   - Los índices únicos de claves de negocio se filtran con `EstaEliminado = 0`, para que un registro eliminado no bloquee crear otro con la misma clave.
   - `Usuario` y `Rol` no heredan de `EntidadAuditable` (ya heredan de Identity), pero declaran los mismos campos de auditoría.

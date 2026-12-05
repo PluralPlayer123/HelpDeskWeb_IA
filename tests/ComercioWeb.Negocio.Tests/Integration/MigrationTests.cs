@@ -17,8 +17,13 @@ public sealed class MigrationTests
             TestContext.Current.CancellationToken);
 
         Assert.Contains(migraciones, migracion => migracion.EndsWith("_Inicial", StringComparison.Ordinal));
+        Assert.Contains(
+            migraciones,
+            migracion => migracion.EndsWith("_ReferenciasCatalogosOpcionales", StringComparison.Ordinal));
+        Assert.Contains(migraciones, migracion => migracion.EndsWith("_Comentarios", StringComparison.Ordinal));
         Assert.True(await context.Database.CanConnectAsync(TestContext.Current.CancellationToken));
         Assert.NotNull(await context.Tickets.ToListAsync(TestContext.Current.CancellationToken));
+        Assert.Empty(await context.Comentarios.ToListAsync(TestContext.Current.CancellationToken));
     }
 
     [Fact]

@@ -1,0 +1,88 @@
+@model ComercioWeb.Web.ViewModels.Categorías.CategoríasListViewModel
+@{
+    ViewData["Title"] = "Categorías";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Categorías</h1>
+    <a asp-action="Create" class="btn btn-primary">Crear categoría</a>
+</div>
+
+@if (TempData["Mensaje"] is string mensaje)
+{
+    <div class="alert alert-success" role="alert">@mensaje</div>
+}
+
+@if (!string.IsNullOrWhiteSpace(Model.Error))
+{
+    <div class="alert alert-danger" role="alert">@Model.Error</div>
+}
+
+<form asp-action="Index" method="get" class="row g-3 mb-3">
+    <div class="col-md-6">
+        <label for="search" class="form-label">Buscar por nombre</label>
+        <input id="search" name="search" value="@Model.Search" class="form-control" />
+    </div>
+    <div class="col-md-4">
+        <label for="estaActiva" class="form-label">Estado</label>
+        <select id="estaActiva" name="estaActiva" class="form-select">
+            <option value="">Todos</option>
+            <option value="true" selected="@(Model.EstaActiva == true)">Activas</option>
+            <option value="false" selected="@(Model.EstaActiva == false)">Inactivas</option>
+        </select>
+    </div>
+    <div class="col-md-2 d-flex align-items-end">
+        <button type="submit" class="btn btn-outline-primary">Filtrar</button>
+    </div>
+</form>
+
+@if (string.IsNullOrWhiteSpace(Model.Error) && Model.Categorías.Count == 0)
+{
+    <div class="alert alert-info" role="status">No se encontraron categorías.</div>
+}
+else if (Model.Categorías.Count > 0)
+{
+    <div class="table-responsive">
+        <table class="table table-striped align-middle">
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Descripción</th>
+                    <th>Estado</th>
+                    <th>Orden</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var categoría in Model.Categorías)
+                {
+                    <tr>
+                        <td>@categoría.Nombre</td>
+                        <td>@categoría.Descripción</td>
+                        <td>@(categoría.EstaActiva ? "Activa" : "Inactiva")</td>
+                        <td>@categoría.Orden</td>
+                        <td class="text-nowrap">
+                            <a asp-action="Edit" asp-route-urlId="@categoría.UrlId" class="btn btn-sm btn-outline-primary">Editar</a>
+                            <a asp-action="ConfirmarEstado" asp-route-urlId="@categoría.UrlId" asp-route-activar="@(!categoría.EstaActiva)" class="btn btn-sm btn-outline-secondary">
+                                @(categoría.EstaActiva ? "Desactivar" : "Activar")
+                            </a>
+                            <a asp-action="Delete" asp-route-urlId="@categoría.UrlId" class="btn btn-sm btn-outline-danger">Eliminar</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <nav aria-label="Paginación de categorías">
+        <ul class="pagination">
+            <li class="page-item @((Model.PageNumber <= 1) ? "disabled" : string.Empty)">
+                <a class="page-link" asp-action="Index" asp-route-pageNumber="@(Model.PageNumber - 1)" asp-route-search="@Model.Search" asp-route-estaActiva="@Model.EstaActiva">Anterior</a>
+            </li>
+            <li class="page-item disabled"><span class="page-link">Página @Model.PageNumber de @Model.TotalPages</span></li>
+            <li class="page-item @((Model.PageNumber >= Model.TotalPages) ? "disabled" : string.Empty)">
+                <a class="page-link" asp-action="Index" asp-route-pageNumber="@(Model.PageNumber + 1)" asp-route-search="@Model.Search" asp-route-estaActiva="@Model.EstaActiva">Siguiente</a>
+            </li>
+        </ul>
+    </nav>
+}

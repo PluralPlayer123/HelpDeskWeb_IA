@@ -13,7 +13,13 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+builder.Services.AddSingleton<EndpointPermissionVerifier>();
 builder.Services.AddHttpContextAccessor();
+builder.Services.AddOptions<BootstrapAdminOptions>()
+    .Bind(builder.Configuration.GetSection(BootstrapAdminOptions.SectionName))
+    .ValidateDataAnnotations()
+    .ValidateOnStart();
+builder.Services.AddScoped<BootstrapAdminCommand>();
 builder.Services.AddSingleton<IConfigureOptions<IdentityOptions>, IdentityOptionsConfiguration>();
 builder.Services.AddSingleton<IConfigureOptions<CookieAuthenticationOptions>, CookieConfiguration>();
 builder.Services.AddScoped<IUsuarioActual, UsuarioActual>();
@@ -23,10 +29,30 @@ builder.Services.AddDatos(builder.Configuration);
 builder.Services.AddIdentity<Usuario, Rol>()
     .AddEntityFrameworkStores<ComercioWebDbContext>()
     .AddDefaultTokenProviders();
+builder.Services.AddPermissionAuthorization();
+builder.Services.AddScoped<IdentitySeeder>();
+builder.Services.AddSingleton<IConfigureOptions<SecurityStampValidatorOptions>, SecurityStampConfiguration>();
+builder.Services.AddSingleton<IPostConfigureOptions<CookieAuthenticationOptions>, PermissionCookieEvents>();
 builder.Services.Configure<DataProtectionTokenProviderOptions>(options =>
     options.TokenLifespan = TimeSpan.FromHours(1));
 
 var app = builder.Build();
+
+app.Services.GetRequiredService<EndpointPermissionVerifier>().EnsureValid();
+
+if (args.Contains("--create-bootstrap-admin", StringComparer.Ordinal))
+{
+    await using AsyncServiceScope commandScope = app.Services.CreateAsyncScope();
+    BootstrapAdminCommand command = commandScope.ServiceProvider.GetRequiredService<BootstrapAdminCommand>();
+    Environment.ExitCode = await command.ExecuteAsync();
+    return;
+}
+
+await using (AsyncServiceScope scope = app.Services.CreateAsyncScope())
+{
+    IdentitySeeder seeder = scope.ServiceProvider.GetRequiredService<IdentitySeeder>();
+    await seeder.SeedAuthorizationDataAsync();
+}
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())

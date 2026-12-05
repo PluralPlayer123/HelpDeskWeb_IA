@@ -11,9 +11,9 @@ public sealed class Ticket : EntidadAuditable
 
     public EstadoTicket Estado { get; private set; } = EstadoTicket.Abierto;
 
-    public int PrioridadId { get; set; }
+    public int? PrioridadId { get; set; }
 
-    public int CategoriaId { get; set; }
+    public int? CategoriaId { get; set; }
 
     public int SolicitanteId { get; set; }
 

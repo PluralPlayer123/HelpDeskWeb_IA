@@ -20,7 +20,10 @@ public sealed class CategoríaConfiguration : IEntityTypeConfiguration<Categorí
                 urlId => urlId.ToString(),
                 valor => System.Ulid.Parse(valor));
         builder.HasIndex(categoría => categoría.UrlId).IsUnique();
-        builder.Property(categoría => categoría.Nombre).HasMaxLength(150).IsRequired();
+        builder.Property(categoría => categoría.Nombre)
+            .HasMaxLength(150)
+            .UseCollation("Latin1_General_100_CI_AS")
+            .IsRequired();
         builder.Property(categoría => categoría.Descripción).HasMaxLength(4000);
         builder.Property(categoría => categoría.EstaActiva).IsRequired();
         builder.Property(categoría => categoría.EstaEliminado).IsRequired();
